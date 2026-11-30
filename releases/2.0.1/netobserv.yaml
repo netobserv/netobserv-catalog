@@ -1,0 +1,24 @@
+apiVersion: appstudio.redhat.com/v1alpha1
+kind: Release
+metadata:
+  name: release-netobserv-2-0-1-0
+  namespace: ocp-network-observab-tenant
+  labels:
+    release.appstudio.openshift.io/author: 'jtakvori'
+spec:
+  releasePlan: netobserv-zstream
+  snapshot: netobserv-zstream-20261127-104012-000
+  data:
+    releaseNotes:
+      type: RHSA
+      cves:
+        - key: CVE-2026-78661
+          component: network-observability-operator-zstream
+        - key: CVE-2026-78661
+          component: network-observability-ebpf-agent-zstream
+        - key: CVE-2026-78661
+          component: network-observability-cli-zstream
+        - key: CVE-2026-116591
+          component: network-observability-flowlogs-pipeline-zstream
+        - key: CVE-2026-116591
+          component: network-observability-ebpf-agent-zstream

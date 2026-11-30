@@ -250,7 +250,7 @@ if [ -n "$CVE_CSV" ]; then
   echo ""
   echo "Parsing CVEs from $CVE_CSV..."
   while IFS= read -r line; do
-    RAW_CVE_COMPONENT=$(echo "$line" | grep "CVE-" | sed -r "s~.*(CVE-[0-9]+-[0-9]+) network-observability/([^:]*)-rhel.*:.*~\1 \2-${STREAM}~" || true)
+    RAW_CVE_COMPONENT=$(echo "$line" | grep "CVE-" | sed -r "s~.*(CVE-[0-9]+-[0-9]+) network-observability/([^:]*)-rhel[0-9]+(-[^:]+)?:.*~\1 \2\3-${STREAM}~" || true)
     [ -z "$RAW_CVE_COMPONENT" ] && continue
 
     CVE_COMPONENT=($RAW_CVE_COMPONENT)
