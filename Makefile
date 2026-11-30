@@ -91,7 +91,11 @@ ifeq (,${BUNDLE_SHA})
 else
 	cp ./templates/z-stream.Dockerfile-args ./templates/next-release.Dockerfile-args
 	cp ./templates/z-stream.yaml ./templates/released.yaml
+ifeq (,$(findstring sha256,$(BUNDLE_SHA)))
 	$(SED_INPLACE) 's/bundle-zstream:latest/bundle-zstream@sha256:$(BUNDLE_SHA)/' ./templates/released.yaml
+else
+	$(SED_INPLACE) 's/bundle-zstream:latest/bundle-zstream@$(BUNDLE_SHA)/' ./templates/released.yaml
+endif
 	$(SED_INPLACE) 's/ystream/zstream/' .tekton/images-mirror-set.yaml
 	SKIP="y-stream.yaml,z-stream.yaml" $(MAKE) generate
 endif
