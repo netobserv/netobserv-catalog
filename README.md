@@ -1,3 +1,5 @@
+**Archived: moved to https://github.com/openshift-eng/netobserv-ocp/tree/main/catalogs**
+
 # NetObserv OLM catalog fragments
 
 This repository builds the NetObserv OLM catalog fragments (FBC) used to release new version of OpenShift Network Observability Operator.
